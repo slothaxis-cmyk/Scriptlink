@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sltxzz Hub</title>
+<style>
+body {
+    background: #0b0b0b;
+    color: white;
+    font-family: Arial;
+    padding: 30px 15px;
+}
+.container {
+    max-width: 600px;
+    margin: 80px auto;
+    background: #171717;
+    padding: 22px;
+    border-radius: 14px;
+}
+pre {
+    background: #090909;
+    padding: 16px;
+    border-radius: 8px;
+    color: #ddd;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 8px;
+    background: white;
+    color: black;
+    font-weight: bold;
+    font-size: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Sltxzz Hub</h2>
+
+<pre id="script">loadstring(game:HttpGet("https://raw.githubusercontent.com/slothaxis-cmyk/Sltxzz.exeHub/main/SltxzzHub.lua"))()</pre>
+
+<button onclick="copyScript()">COPY LOADSTRING</button>
+<p id="status"></p>
+</div>
+
+<script>
+function copyScript() {
+    const text = document.getElementById("script").textContent;
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, 99999);
+
+    const success = document.execCommand("copy");
+    area.remove();
+
+    document.getElementById("status").textContent =
+        success ? "Copied successfully!" : "Long-press the text to copy.";
+}
+</script>
+
+</body>
+</html>
